@@ -1,0 +1,5 @@
+[
+  {"reg": "2023001", "name": "Rahim", "gpa": 3.75, "dept": "CSE"},
+  {"reg": "2023002", "name": "Karim", "gpa": 3.50, "dept": "EEE"},
+  {"reg": "2023003", "name": "Sadia", "gpa": 3.90, "dept": "BBA"}
+]
