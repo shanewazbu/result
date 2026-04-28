@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Result System</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 100px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+    }
+    #resultBox {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🎓 Student Result Portal</h1>
+
+<input type="text" id="reg" placeholder="Enter Registration Number">
+<button onclick="getResult()">Search</button>
+
+<div id="resultBox"></div>
+
+<script>
+async function getResult() {
+  let reg = document.getElementById("reg").value.trim();
+  let response = await fetch("results.json");
+  let data = await response.json();
+
+  let student = data.find(s => s.reg === reg);
+
+  if (student) {
+    document.getElementById("resultBox").innerHTML = `
+      <b>Name:</b> ${student.name} <br>
+      <b>Registration:</b> ${student.reg} <br>
+      <b>Department:</b> ${student.dept} <br>
+      <b>GPA:</b> ${student.gpa}
+    `;
+  } else {
+    document.getElementById("resultBox").innerHTML = "❌ Result not found";
+  }
+}
+</script>
+
+</body>
+</html>
